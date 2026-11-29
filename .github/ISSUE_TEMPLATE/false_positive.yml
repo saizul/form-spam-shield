@@ -1,0 +1,27 @@
+name: False positive / false negative
+description: A real message was blocked, or spam got through
+labels: [heuristics]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Real message was blocked, Spam got through]
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample text (anonymised)
+      description: Remove names, emails and phone numbers before posting.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Score and reasons
+      render: json
+  - type: input
+    id: language
+    attributes:
+      label: Language(s) of the message
